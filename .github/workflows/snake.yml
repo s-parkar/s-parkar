@@ -24,10 +24,15 @@ jobs:
         run: |
           out=$(mktemp -d)
           python3 - dist/raw-snake.svg "$out/crimson-snake.svg" <<'PY'
-          import re, sys
+          import re, sys, xml.etree.ElementTree as ET
           raw = open(sys.argv[1], encoding="utf-8").read()
           inner = re.sub(r'^<\?xml[^>]*\?>\s*', '', raw).strip()
-          inner = re.sub(r'<svg\b([^>]*)>', lambda m: '<svg x="10" y="34" width="880" height="170" ' + re.sub(r'\s*(?:width|height)="[^"]*"', '', m.group(1)), inner, count=1)
+          inner = re.sub(
+              r'<svg\b([^>]*)>',
+              lambda m: '<svg x="10" y="34" width="880" height="170"' + re.sub(r'\s*(?:width|height)="[^"]*"', '', m.group(1)) + '>',
+              inner,
+              count=1,
+          )
           card = f'''<?xml version="1.0" encoding="UTF-8"?>
           <svg viewBox="0 0 900 206" width="100%" xmlns="http://www.w3.org/2000/svg">
             <rect x="0.5" y="0.5" width="899" height="205" rx="12" fill="#0d0b14" stroke="#4c0519" />
@@ -35,6 +40,7 @@ jobs:
             <text x="880" y="29" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">via Platane/snk GitHub Action</text>
             {inner}
           </svg>'''
+          ET.fromstring(card)
           open(sys.argv[2], "w", encoding="utf-8").write(card)
           PY
           cd "$out"
