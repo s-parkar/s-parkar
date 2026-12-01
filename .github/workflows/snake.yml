@@ -22,7 +22,9 @@ jobs:
 
       - name: Push to output branch
         run: |
-          cd dist
+          out=$(mktemp -d)
+          cp dist/crimson-snake.svg "$out/"
+          cd "$out"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
