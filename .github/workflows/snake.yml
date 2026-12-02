@@ -34,7 +34,7 @@ jobs:
           inner = re.sub(r'<rect class="u\b[^"]*"[^>]*/>', '', inner)
           inner = re.sub(
               r'<svg\b[^>]*>',
-              '<svg x="32" y="476" width="836" height="136" viewBox="-8 -20 860 144" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">',
+              '<svg x="32" y="474" width="836" height="128" viewBox="0 -14 846 130" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg">',
               inner,
               count=1,
           )
