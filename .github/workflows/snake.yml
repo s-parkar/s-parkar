@@ -21,9 +21,9 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/raw-snake.svg?palette=github-dark&color_snake=#ef4444&color_dots=#161b22,#450a0a,#7f1d1d,#b91c1c,#ef4444
+            dist/raw-snake.svg?palette=github-dark&color_snake=#f87171&color_dots=#191318,#4c0d18,#7f1d1d,#dc2626,#ef4444
 
-      - name: Inject snake into seamless profile.svg and push to output branch
+      - name: Inject snake into human-designed profile.svg and push to output branch
         run: |
           out=$(mktemp -d)
           python3 - assets/profile-template.svg dist/raw-snake.svg "$out/profile.svg" <<'PY'
@@ -31,12 +31,10 @@ jobs:
           tmpl = open(sys.argv[1], encoding="utf-8").read()
           raw = open(sys.argv[2], encoding="utf-8").read()
           inner = re.sub(r'^<\?xml[^>]*\?>\s*', '', raw).strip()
-          # Strip the chunky progress bar rects (class="u ...")
           inner = re.sub(r'<rect class="u\b[^"]*"[^>]*/>', '', inner)
-          # Tighten viewBox around actual 53x7 contribution grid (exclude empty top margin and removed y=144 bar)
           inner = re.sub(
               r'<svg\b[^>]*>',
-              '<svg x="24" y="458" width="852" height="136" viewBox="-8 -20 860 144" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">',
+              '<svg x="32" y="476" width="836" height="136" viewBox="-8 -20 860 144" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">',
               inner,
               count=1,
           )
@@ -49,5 +47,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile.svg
-          git commit -m "chore: update unified HD Higanbana profile.svg"
+          git commit -m "chore: update editorial HD Higanbana profile.svg"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
