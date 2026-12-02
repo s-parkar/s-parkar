@@ -14,64 +14,54 @@
       <stop offset="0%" stop-color="#991b1b" stop-opacity="0.18" />
       <stop offset="100%" stop-color="#040002" stop-opacity="0" />
     </radialGradient>
+    <linearGradient id="crimsonRule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#450a0a" stop-opacity="0.15" />
+    </linearGradient>
   </defs>
 
-  <!-- LEFT: Full-Repo Language Distribution (all 16 owned repos) -->
+  <!-- LEFT: Core Languages (clean, zero percentages) -->
   <rect x="0.5" y="0.5" width="440" height="181" rx="12" fill="url(#cardBg)" stroke="url(#crimsonFrame)" />
   <rect x="1" y="1" width="439" height="180" rx="12" fill="url(#cornerGlow)" />
   <path d="M16,24 L16,14 L26,14" fill="none" stroke="#dc2626" stroke-opacity="0.5" stroke-width="1" />
   <text x="26" y="34" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.2" font-weight="600">
     LANGUAGES
   </text>
+  <line x1="26" y1="45" x2="140" y2="45" stroke="url(#crimsonRule)" stroke-width="1" />
 
-  <!-- Full-Repo Shares: Rust 44.9%, TS/JS 40.4%, Python 8.8%, C/C++ & UI 5.9% -->
-  <clipPath id="langBarClip"><rect x="26" y="54" width="388" height="6" rx="3" /></clipPath>
-  <g clip-path="url(#langBarClip)">
-    <rect x="26" y="54" width="174" height="6" fill="#dc2626" />
-    <rect x="202" y="54" width="157" height="6" fill="#fb7185" />
-    <rect x="361" y="54" width="34" height="6" fill="#9f1239" />
-    <rect x="397" y="54" width="17" height="6" fill="#fecdd3" />
-  </g>
+  <circle cx="31" cy="74" r="3" fill="#ef4444"><animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" repeatCount="indefinite" /></circle>
+  <text x="44" y="78" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">Python</text>
+  <text x="414" y="78" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">AI · Computer Vision</text>
 
-  <circle cx="31" cy="92" r="3.5" fill="#dc2626" />
-  <text x="42" y="96" fill="#fff1f2" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500">Rust</text>
-  <text x="198" y="96" text-anchor="end" fill="#fda4af" font-family="ui-monospace, Menlo, monospace" font-size="11.5">44.9%</text>
+  <circle cx="31" cy="102" r="3" fill="#dc2626"><animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" begin="-1.0s" repeatCount="indefinite" /></circle>
+  <text x="44" y="106" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">C / C++</text>
+  <text x="414" y="106" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">Systems · Native</text>
 
-  <circle cx="234" cy="92" r="3.5" fill="#fb7185" />
-  <text x="245" y="96" fill="#fff1f2" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500">TypeScript · JS</text>
-  <text x="414" y="96" text-anchor="end" fill="#fda4af" font-family="ui-monospace, Menlo, monospace" font-size="11.5">40.4%</text>
+  <circle cx="31" cy="130" r="3" fill="#f43f5e"><animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" begin="-2.0s" repeatCount="indefinite" /></circle>
+  <text x="44" y="134" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">Rust</text>
+  <text x="414" y="134" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">Engines · Concurrency</text>
 
-  <circle cx="31" cy="126" r="3.5" fill="#9f1239" />
-  <text x="42" y="130" fill="#fff1f2" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500">Python</text>
-  <text x="198" y="130" text-anchor="end" fill="#fda4af" font-family="ui-monospace, Menlo, monospace" font-size="11.5">8.8%</text>
+  <circle cx="31" cy="158" r="3" fill="#fb7185"><animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" begin="-3.0s" repeatCount="indefinite" /></circle>
+  <text x="44" y="162" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">TypeScript</text>
+  <text x="414" y="162" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">Web · Full-Stack</text>
 
-  <circle cx="234" cy="126" r="3.5" fill="#fecdd3" />
-  <text x="245" y="130" fill="#fff1f2" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500">C / C++ · UI</text>
-  <text x="414" y="130" text-anchor="end" fill="#fda4af" font-family="ui-monospace, Menlo, monospace" font-size="11.5">5.9%</text>
-
-  <text x="26" y="160" fill="#9f1239" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">
-    across all owned repositories
-  </text>
-
-  <!-- RIGHT: Understated Focus & Link -->
+  <!-- RIGHT: Domains & Portfolio -->
   <rect x="459.5" y="0.5" width="440" height="181" rx="12" fill="url(#cardBg)" stroke="url(#crimsonFrame)" />
   <rect x="460" y="1" width="439" height="180" rx="12" fill="url(#cornerGlow)" />
   <path d="M874,14 L884,14 L884,24" fill="none" stroke="#dc2626" stroke-opacity="0.5" stroke-width="1" />
   <text x="486" y="34" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.2" font-weight="600">
-    CRAFT
+    FOCUS
   </text>
+  <line x1="486" y1="45" x2="600" y2="45" stroke="url(#crimsonRule)" stroke-width="1" />
 
-  <text x="486" y="68" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="11">Core</text>
-  <text x="568" y="68" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12">Python · C++ · Rust · TypeScript</text>
+  <text x="486" y="78" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="11">Vision</text>
+  <text x="562" y="78" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">OpenCV · YOLOv8</text>
 
-  <text x="486" y="96" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="11">Focus</text>
-  <text x="568" y="96" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">Computer Vision · Systems · Full-Stack</text>
+  <text x="486" y="106" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="11">Web</text>
+  <text x="562" y="106" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">Next.js · FastAPI · Three.js</text>
 
-  <text x="486" y="124" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="11">Stack</text>
-  <text x="568" y="124" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">OpenCV · Next.js · FastAPI · Three.js</text>
-
-  <line x1="486" y1="142" x2="874" y2="142" stroke="#450a0a" stroke-width="1" />
-  <text x="486" y="162" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+  <line x1="486" y1="136" x2="874" y2="136" stroke="#450a0a" stroke-width="1" />
+  <text x="486" y="159" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
     portfolio-new-eight-smoky.vercel.app  ↗
   </text>
 </svg>
