@@ -1,67 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 900 182" width="100%" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 900 212" width="100%" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0b0205" />
       <stop offset="100%" stop-color="#040002" />
     </linearGradient>
     <linearGradient id="crimsonFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.8" />
-      <stop offset="50%" stop-color="#dc2626" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#450a0a" stop-opacity="0.8" />
+      <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#dc2626" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#450a0a" stop-opacity="0.85" />
     </linearGradient>
     <radialGradient id="cornerGlow" cx="100%" cy="100%" r="75%">
-      <stop offset="0%" stop-color="#991b1b" stop-opacity="0.18" />
+      <stop offset="0%" stop-color="#991b1b" stop-opacity="0.16" />
       <stop offset="100%" stop-color="#040002" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="crimsonRule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#450a0a" stop-opacity="0.15" />
+    <linearGradient id="headerRule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="barRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#ef4444" />
     </linearGradient>
   </defs>
 
-  <!-- LEFT: Core Languages (clean, zero percentages) -->
-  <rect x="0.5" y="0.5" width="440" height="181" rx="12" fill="url(#cardBg)" stroke="url(#crimsonFrame)" />
-  <rect x="1" y="1" width="439" height="180" rx="12" fill="url(#cornerGlow)" />
-  <path d="M16,24 L16,14 L26,14" fill="none" stroke="#dc2626" stroke-opacity="0.5" stroke-width="1" />
-  <text x="26" y="34" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.2" font-weight="600">
+  <!-- LEFT CARD: LANGUAGES (no percentages, uniform red accent indicator bars) -->
+  <rect x="0.5" y="0.5" width="437" height="211" rx="12" fill="url(#cardBg)" stroke="url(#crimsonFrame)" />
+  <rect x="1" y="1" width="436" height="210" rx="12" fill="url(#cornerGlow)" />
+  <g stroke="#dc2626" stroke-opacity="0.55" stroke-width="1" fill="none">
+    <path d="M18,30 L18,18 L30,18" />
+    <path d="M408,18 L420,18 L420,30" />
+    <path d="M18,182 L18,194 L30,194" />
+    <path d="M408,194 L420,194 L420,182" />
+  </g>
+  <text x="28" y="34" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.4" font-weight="600">
     LANGUAGES
   </text>
-  <line x1="26" y1="45" x2="140" y2="45" stroke="url(#crimsonRule)" stroke-width="1" />
+  <line x1="28" y1="45" x2="80" y2="45" stroke="url(#headerRule)" stroke-width="1.5" />
 
-  <circle cx="31" cy="74" r="3" fill="#ef4444"><animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" repeatCount="indefinite" /></circle>
-  <text x="44" y="78" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">Python</text>
-  <text x="414" y="78" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">AI · Computer Vision</text>
+  <text x="28" y="80" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">Python</text>
+  <rect x="132" y="74" width="156" height="4" rx="2" fill="#1c070d" />
+  <rect x="132" y="74" width="112" height="4" rx="2" fill="url(#barRed)">
+    <animate attributeName="opacity" values="0.72;1;0.72" dur="4.4s" begin="0s" repeatCount="indefinite" />
+  </rect>
+  <text x="410" y="80" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11.5">AI · Vision</text>
+  <text x="28" y="112" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">C / C++</text>
+  <rect x="132" y="106" width="156" height="4" rx="2" fill="#1c070d" />
+  <rect x="132" y="106" width="112" height="4" rx="2" fill="url(#barRed)">
+    <animate attributeName="opacity" values="0.72;1;0.72" dur="4.4s" begin="-1.1s" repeatCount="indefinite" />
+  </rect>
+  <text x="410" y="112" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11.5">Systems · Native</text>
+  <text x="28" y="144" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">Rust</text>
+  <rect x="132" y="138" width="156" height="4" rx="2" fill="#1c070d" />
+  <rect x="132" y="138" width="112" height="4" rx="2" fill="url(#barRed)">
+    <animate attributeName="opacity" values="0.72;1;0.72" dur="4.4s" begin="-2.2s" repeatCount="indefinite" />
+  </rect>
+  <text x="410" y="144" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11.5">Engines</text>
+  <text x="28" y="176" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">TypeScript</text>
+  <rect x="132" y="170" width="156" height="4" rx="2" fill="#1c070d" />
+  <rect x="132" y="170" width="112" height="4" rx="2" fill="url(#barRed)">
+    <animate attributeName="opacity" values="0.72;1;0.72" dur="4.4s" begin="-3.3s" repeatCount="indefinite" />
+  </rect>
+  <text x="410" y="176" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11.5">Full-Stack</text>
 
-  <circle cx="31" cy="102" r="3" fill="#dc2626"><animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" begin="-1.0s" repeatCount="indefinite" /></circle>
-  <text x="44" y="106" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">C / C++</text>
-  <text x="414" y="106" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">Systems · Native</text>
-
-  <circle cx="31" cy="130" r="3" fill="#f43f5e"><animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" begin="-2.0s" repeatCount="indefinite" /></circle>
-  <text x="44" y="134" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">Rust</text>
-  <text x="414" y="134" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">Engines · Concurrency</text>
-
-  <circle cx="31" cy="158" r="3" fill="#fb7185"><animate attributeName="opacity" values="0.65;1;0.65" dur="4.2s" begin="-3.0s" repeatCount="indefinite" /></circle>
-  <text x="44" y="162" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="600">TypeScript</text>
-  <text x="414" y="162" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">Web · Full-Stack</text>
-
-  <!-- RIGHT: Domains & Portfolio -->
-  <rect x="459.5" y="0.5" width="440" height="181" rx="12" fill="url(#cardBg)" stroke="url(#crimsonFrame)" />
-  <rect x="460" y="1" width="439" height="180" rx="12" fill="url(#cornerGlow)" />
-  <path d="M874,14 L884,14 L884,24" fill="none" stroke="#dc2626" stroke-opacity="0.5" stroke-width="1" />
-  <text x="486" y="34" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.2" font-weight="600">
-    FOCUS
+  <!-- RIGHT CARD: CRAFT (matched 4-row vertical cadence y=80,112,144,176) -->
+  <rect x="462.5" y="0.5" width="437" height="211" rx="12" fill="url(#cardBg)" stroke="url(#crimsonFrame)" />
+  <rect x="463" y="1" width="436" height="210" rx="12" fill="url(#cornerGlow)" />
+  <g stroke="#dc2626" stroke-opacity="0.55" stroke-width="1" fill="none">
+    <path d="M480,30 L480,18 L492,18" />
+    <path d="M870,18 L882,18 L882,30" />
+    <path d="M480,182 L480,194 L492,194" />
+    <path d="M870,194 L882,194 L882,182" />
+  </g>
+  <text x="490" y="34" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.4" font-weight="600">
+    CRAFT
   </text>
-  <line x1="486" y1="45" x2="600" y2="45" stroke="url(#crimsonRule)" stroke-width="1" />
+  <line x1="490" y1="45" x2="542" y2="45" stroke="url(#headerRule)" stroke-width="1.5" />
 
-  <text x="486" y="78" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="11">Vision</text>
-  <text x="562" y="78" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">OpenCV · YOLOv8</text>
+  <text x="490" y="80" fill="#ef4444" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">Vision</text>
+  <text x="872" y="80" text-anchor="end" fill="#fff1f2" font-family="ui-monospace, Menlo, monospace" font-size="12">OpenCV · YOLOv8</text>
 
-  <text x="486" y="106" fill="#fb7185" font-family="ui-monospace, Menlo, monospace" font-size="11">Web</text>
-  <text x="562" y="106" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">Next.js · FastAPI · Three.js</text>
+  <text x="490" y="112" fill="#ef4444" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">Systems</text>
+  <text x="872" y="112" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">Native · Concurrency · Edge</text>
 
-  <line x1="486" y1="136" x2="874" y2="136" stroke="#450a0a" stroke-width="1" />
-  <text x="486" y="159" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+  <text x="490" y="144" fill="#ef4444" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">Web</text>
+  <text x="872" y="144" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">Next.js · FastAPI · Three.js</text>
+
+  <line x1="490" y1="158" x2="872" y2="158" stroke="#450a0a" stroke-width="1" />
+  <text x="490" y="176" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Portfolio</text>
+  <text x="872" y="176" text-anchor="end" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
     portfolio-new-eight-smoky.vercel.app  ↗
   </text>
 </svg>

@@ -3,13 +3,13 @@
   <defs>
     <linearGradient id="nightSky" x1="0" y1="0" x2="0.25" y2="1">
       <stop offset="0%" stop-color="#030002" />
-      <stop offset="52%" stop-color="#0a0104" />
+      <stop offset="52%" stop-color="#0b0205" />
       <stop offset="100%" stop-color="#1e0209" />
     </linearGradient>
     <linearGradient id="waterSurface" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#1a0208" />
-      <stop offset="45%" stop-color="#080003" />
-      <stop offset="100%" stop-color="#020001" />
+      <stop offset="48%" stop-color="#070104" />
+      <stop offset="100%" stop-color="#040002" />
     </linearGradient>
     <linearGradient id="crimsonFrame" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.85" />
@@ -23,13 +23,8 @@
       <stop offset="84%" stop-color="#991b1b" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#030002" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="crimsonAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.42" />
-      <stop offset="52%" stop-color="#991b1b" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#030002" stop-opacity="0" />
-    </radialGradient>
     <radialGradient id="emberMote" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffe4e6" stop-opacity="0.95" />
+      <stop offset="0%" stop-color="#fee2e2" stop-opacity="0.95" />
       <stop offset="40%" stop-color="#ef4444" stop-opacity="0.6" />
       <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
     </radialGradient>
@@ -40,12 +35,12 @@
     </linearGradient>
     <linearGradient id="silverBlood" x1="0" y1="0" x2="1" y2="0.2">
       <stop offset="0%" stop-color="#fff1f2" />
-      <stop offset="65%" stop-color="#fecdd3" />
-      <stop offset="100%" stop-color="#fb7185" />
+      <stop offset="70%" stop-color="#ffe4e6" />
+      <stop offset="100%" stop-color="#fca5a5" />
     </linearGradient>
     <linearGradient id="crimsonSlash" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ef4444" />
-      <stop offset="60%" stop-color="#b91c1c" />
+      <stop offset="55%" stop-color="#dc2626" />
       <stop offset="100%" stop-color="#450a0a" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="horizonLine" x1="0" y1="0" x2="1" y2="0">
@@ -81,7 +76,6 @@
     <image id="glowPetal" x="-11" y="-10" width="22" height="20" preserveAspectRatio="xMidYMid meet"
       href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAZCAYAAAAiwE4nAAAEeklEQVR42u2WvW9cRRTFf3fmfe+ud9eO7SR2cHACIQkUBBBCSFBQ0CIhJAqEQkdBiRBUjjv+BDqEkJAQfwRfJUIKCASJAk6cAHbsBK+99r6382YuRSBsrJivpGSapzfvzZx7juaeM/D/uMtD7mCdAHqbb3o3i5MFMHdCRP7F4puVj5PPRrhDFXUp4D0MipQ6VAzWYOWuSDoJzQAzbTgxS/5q0+TzRLLtJbgquOGOq66X1F9V1nw1zPxnS9us3k72vwUch7EI5g7Ai+Nx/OxEmh9/MN1XzLWmoJlSRzDwjitrV1laWxlcU3/1F9zb34X6XaDavZ/9K/YTE7S6tXluztg3D8fxS8fzfObBdjd+tDUZjjXbHGhkOl1kOp1lOplm2iZOckynHA6P11qvGlgud4Hav5Bau45H59J48USz8eRDzSYnioYeywuOxLnpikikQ0nxMmatdEwsnSTTbqOl3tcT5bB8zIsuXVP9dlTJaC+wDsxN59npg3l+6mi7HY6Z2BwKyJQqRbUNUhInhoicLDIYk9FKGtIpWlJq8EMj99S9tRfOh52PFFT2ABSAZpPJo93264eL9OXjRUOOpDkHq0CnX5LVHtTibIxqBCrUlZJFUNgUJ8KB8a7MSKXf7WxM42gY2PqDyC09tbBwY3KmnTz1wJF9rz1+cip9YMbqVHMgzXSbKKsIeUALgxbg4kAlFbXxBKs48fhIGZvqkI2PiSZWgHj0mI4CyuIZVaBzZG7/G088ch8PnzzsZ/a3pFUINqoxqUHSGIkNiRgSDIkaEi+kISLVGHWCHyhhKKqeITCU2wEuLCCI6P0HzbOHZ7unjh6aCGNZsK3YY7SkdhVeA04VECxCjJAEQ0IEweCc0tsquXBphR+WV2RzMFwCtkeNI7rJbpGQZdxzcHby9L2HpqJ2LiHqbUHZw7g+1juolRDAYQgiBAFBwFqcgY3guLy9qWfXVszZ/vqXK7j3AdURA7jl0KQpkZi8gwpae2IRXLlDXDtiaqQeoM5TWyVYUImwUSDEUFlltb+jF8uenCuvbSyxtXgZPtntNqN9KFXFr6lV78v+Mw180vJezUZfoq0K+g6pAnhQByZYrFpimxDlDQY24sfer/rt5jo/DDY/vqDhHQf93W4W7YoVOXep90ERhie7wus6kTMfiuBtMKmNEHXYIDRDQq4ZkcmJbE6QmIEqG/VQt+rS1Pg6guJ2XrrbaQxQE8wVhIcG2/VMqGMbKDSYhpaSU0UNlAI1Dco4o29jrovoclXq9xvX7bmtTb9eu08HcH4frPegHmUpe+VeA/bNNnl6rtF6a77ZeXi+1aFtEnJjyapAqoKKoTbClngu9jc5+/NPq8vV9ofXvH7Yh2+u35A07JUWf7TILT8kcP/JuPHKVNF6vpvkM5mNcqsOwasPwXmD63u3vjrc+fzyZv+9ZfgC2Pwnebgb0CwAizfekybMT5MfS028X/C54lJPGLggvT7u/FX4eqTn5E6uG3tlph01Dv3zniN3I/EFYOH355kbJqz6H9j8Boh1/nGXphkWAAAAAElFTkSuQmCC" />
 
-    <!-- Grounded Spider Lily + Blood-Crimson Stalk -->
     <g id="lilyWithStem">
       <path d="M696,213 Q699,201 695,188" fill="none" stroke="#3b070c" stroke-width="3.4" stroke-linecap="round" />
       <path d="M696,213 Q699,201 695,188" fill="none" stroke="#b91c1c" stroke-width="1.35" stroke-linecap="round" />
@@ -94,16 +88,14 @@
   <g clip-path="url(#skyClip)">
     <rect width="900" height="210" fill="url(#nightSky)" />
 
-    <!-- Blood-Crimson Eclipse Halo Backlighting the Bloom -->
     <circle cx="696" cy="146" r="142" fill="url(#bloodEclipse)">
       <animate attributeName="r" values="134;150;134" dur="6.2s" repeatCount="indefinite" />
     </circle>
     <circle cx="696" cy="146" r="66" fill="none" stroke="#ef4444" stroke-opacity="0.45" stroke-width="1.6" filter="url(#eclipseGlow)">
       <animate attributeName="stroke-opacity" values="0.3;0.65;0.3" dur="5.5s" repeatCount="indefinite" />
     </circle>
-    <circle cx="696" cy="146" r="65" fill="none" stroke="#fb7185" stroke-opacity="0.32" stroke-width="0.7" />
+    <circle cx="696" cy="146" r="65" fill="none" stroke="#ef4444" stroke-opacity="0.28" stroke-width="0.7" />
 
-    <!-- Drifting Crimson Mist -->
     <g filter="url(#mistBlur)">
       <ellipse cx="460" cy="196" rx="300" ry="18" fill="url(#mistBand)">
         <animateTransform attributeName="transform" type="translate" values="-80 0; 90 0; -80 0" dur="20s" repeatCount="indefinite" />
@@ -113,13 +105,11 @@
       </ellipse>
     </g>
 
-    <!-- Red Spider Lily Swaying in Cold Night Air -->
     <g>
       <animateTransform attributeName="transform" type="rotate" values="-1.0 696 210; 1.1 696 210; -1.0 696 210" dur="6.8s" repeatCount="indefinite" />
       <use href="#lilyWithStem" />
     </g>
 
-    <!-- Rising Blood-Red Ember Sparks -->
     <g>
       <circle cx="614" cy="182" r="4.5" fill="url(#emberMote)">
         <animate attributeName="opacity" values="0.15;0.85;0.15" dur="4.4s" repeatCount="indefinite" />
@@ -137,13 +127,8 @@
         <animate attributeName="opacity" values="0.1;0.7;0.1" dur="4.8s" begin="-0.8s" repeatCount="indefinite" />
         <animateTransform attributeName="transform" type="translate" values="0,0; -8,-24; -12,-44" dur="8.2s" begin="-0.8s" repeatCount="indefinite" />
       </circle>
-      <circle cx="585" cy="144" r="2.8" fill="url(#emberMote)">
-        <animate attributeName="opacity" values="0.1;0.65;0.1" dur="5.5s" begin="-3.6s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0,0; -14,-22; -8,-42" dur="8.6s" begin="-3.6s" repeatCount="indefinite" />
-      </circle>
     </g>
 
-    <!-- Distant Drifting Petals -->
     <g opacity="0.65">
       <g>
         <animateTransform attributeName="transform" type="translate" values="75 -18; 128 96; 174 212" keyTimes="0; 0.5; 1" dur="7.8s" begin="-3.2s" repeatCount="indefinite" />
@@ -157,26 +142,19 @@
       </g>
     </g>
 
-    <!-- Crimson Corner Ticks -->
-    <g stroke="#dc2626" stroke-opacity="0.55" stroke-width="1" fill="none">
-      <path d="M22,36 L22,22 L36,22" />
-      <path d="M864,22 L878,22 L878,36" />
-    </g>
-
-    <!-- Strong Devilish-Crimson Editorial Title -->
-    <text x="48" y="114" fill="url(#silverBlood)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="39" font-weight="700" letter-spacing="-0.8">
+    <!-- Title aligned with consistent 40px left padding and #dc2626 accent slash -->
+    <text x="40" y="114" fill="url(#silverBlood)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="39" font-weight="700" letter-spacing="-0.8">
       Spandan Parkar
     </text>
-    <line x1="48" y1="133" x2="210" y2="133" stroke="url(#crimsonSlash)" stroke-width="1.8" />
-    <text x="48" y="160" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" letter-spacing="1.2">
+    <line x1="40" y1="133" x2="180" y2="133" stroke="url(#crimsonSlash)" stroke-width="1.6" />
+    <text x="40" y="160" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">
       Python · C++ · Rust · TypeScript
     </text>
   </g>
 
-  <!-- Glowing Crimson Horizon Waterline -->
   <line x1="0" y1="210" x2="900" y2="210" stroke="url(#horizonLine)" stroke-width="1.2" />
 
-  <!-- 2. DEEP BLOOD-MIRROR WATER SURFACE & RIPPLE SHADER (y: 210..300) -->
+  <!-- 2. DEEP BLOOD-MIRROR WATER & RIPPLES (y: 210..300) -->
   <g clip-path="url(#waterClip)">
     <rect x="0" y="210" width="900" height="90" fill="url(#waterSurface)" />
 
@@ -188,25 +166,18 @@
           <animateTransform attributeName="transform" type="rotate" values="-1.0 696 210; 1.1 696 210; -1.0 696 210" dur="6.8s" repeatCount="indefinite" />
           <use href="#lilyWithStem" />
         </g>
-        <text x="48" y="114" fill="#ef4444" fill-opacity="0.18" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="39" font-weight="700" letter-spacing="-0.8">Spandan Parkar</text>
+        <text x="40" y="114" fill="#ef4444" fill-opacity="0.18" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="39" font-weight="700" letter-spacing="-0.8">Spandan Parkar</text>
       </g>
     </g>
 
-    <!-- Blood-Red Shimmer Glints Across Water -->
-    <g stroke="#f43f5e" stroke-linecap="round">
+    <g stroke="#ef4444" stroke-linecap="round">
       <line x1="646" y1="223" x2="746" y2="223" stroke-width="1.0"><animate attributeName="opacity" values="0.15;0.55;0.15" dur="3.8s" repeatCount="indefinite" /></line>
       <line x1="664" y1="239" x2="728" y2="239" stroke-width="0.8"><animate attributeName="opacity" values="0.1;0.42;0.1" dur="4.6s" begin="-1.6s" repeatCount="indefinite" /></line>
       <line x1="634" y1="256" x2="758" y2="256" stroke-width="0.65"><animate attributeName="opacity" values="0.08;0.32;0.08" dur="5.2s" begin="-3.0s" repeatCount="indefinite" /></line>
     </g>
 
-    <g stroke="#dc2626" stroke-opacity="0.45" stroke-width="1" fill="none">
-      <path d="M22,264 L22,278 L36,278" />
-      <path d="M864,278 L878,278 L878,264" />
-    </g>
-
-    <!-- Vivid Synchronized Impact Ripples -->
     <g fill="none">
-      <ellipse cx="160" cy="240" stroke="#f43f5e" stroke-width="1.25">
+      <ellipse cx="160" cy="240" stroke="#ef4444" stroke-width="1.25">
         <animate attributeName="rx" values="2;2;50" keyTimes="0;0.68;1" dur="5.2s" begin="0s" repeatCount="indefinite" />
         <animate attributeName="ry" values="1;1;11.5" keyTimes="0;0.68;1" dur="5.2s" begin="0s" repeatCount="indefinite" />
         <animate attributeName="opacity" values="0;0;0.92;0" keyTimes="0;0.67;0.70;1" dur="5.2s" begin="0s" repeatCount="indefinite" />
@@ -217,7 +188,7 @@
         <animate attributeName="opacity" values="0;0;0.65;0" keyTimes="0;0.72;0.75;1" dur="5.2s" begin="0s" repeatCount="indefinite" />
       </ellipse>
 
-      <ellipse cx="325" cy="258" stroke="#f43f5e" stroke-width="1.25">
+      <ellipse cx="325" cy="258" stroke="#ef4444" stroke-width="1.25">
         <animate attributeName="rx" values="2;2;56" keyTimes="0;0.68;1" dur="5.9s" begin="-1.8s" repeatCount="indefinite" />
         <animate attributeName="ry" values="1;1;13" keyTimes="0;0.68;1" dur="5.9s" begin="-1.8s" repeatCount="indefinite" />
         <animate attributeName="opacity" values="0;0;0.9;0" keyTimes="0;0.67;0.70;1" dur="5.9s" begin="-1.8s" repeatCount="indefinite" />
@@ -228,7 +199,7 @@
         <animate attributeName="opacity" values="0;0;0.62;0" keyTimes="0;0.72;0.75;1" dur="5.9s" begin="-1.8s" repeatCount="indefinite" />
       </ellipse>
 
-      <ellipse cx="470" cy="232" stroke="#fda4af" stroke-width="1.25">
+      <ellipse cx="470" cy="232" stroke="#fca5a5" stroke-width="1.25">
         <animate attributeName="rx" values="2;2;48" keyTimes="0;0.68;1" dur="4.9s" begin="-3.2s" repeatCount="indefinite" />
         <animate attributeName="ry" values="1;1;11" keyTimes="0;0.68;1" dur="4.9s" begin="-3.2s" repeatCount="indefinite" />
         <animate attributeName="opacity" values="0;0;0.95;0" keyTimes="0;0.67;0.70;1" dur="4.9s" begin="-3.2s" repeatCount="indefinite" />
@@ -239,7 +210,7 @@
         <animate attributeName="opacity" values="0;0;0.65;0" keyTimes="0;0.72;0.75;1" dur="4.9s" begin="-3.2s" repeatCount="indefinite" />
       </ellipse>
 
-      <ellipse cx="615" cy="250" stroke="#f43f5e" stroke-width="1.2">
+      <ellipse cx="615" cy="250" stroke="#ef4444" stroke-width="1.2">
         <animate attributeName="rx" values="2;2;50" keyTimes="0;0.68;1" dur="5.5s" begin="-0.8s" repeatCount="indefinite" />
         <animate attributeName="ry" values="1;1;11.5" keyTimes="0;0.68;1" dur="5.5s" begin="-0.8s" repeatCount="indefinite" />
         <animate attributeName="opacity" values="0;0;0.88;0" keyTimes="0;0.67;0.70;1" dur="5.5s" begin="-0.8s" repeatCount="indefinite" />
@@ -274,6 +245,14 @@
       <animate attributeName="opacity" values="0; 0.54; 0.46; 0" keyTimes="0; 0.15; 0.85; 1" dur="7.4s" begin="-2.2s" repeatCount="indefinite" />
       <g transform="scale(1.26)"><use href="#glowPetal"><animateTransform attributeName="transform" type="rotate" from="10" to="170" dur="7.4s" begin="-2.2s" repeatCount="indefinite" /></use></g>
     </g>
+  </g>
+
+  <!-- Unified 18px-inset 12px-arm corner brackets -->
+  <g stroke="#dc2626" stroke-opacity="0.55" stroke-width="1" fill="none">
+    <path d="M18,30 L18,18 L30,18" />
+    <path d="M870,18 L882,18 L882,30" />
+    <path d="M18,270 L18,282 L30,282" />
+    <path d="M870,282 L882,282 L882,270" />
   </g>
   </g>
   <rect x="0.5" y="0.5" width="899" height="299" rx="12" fill="none" stroke="url(#crimsonFrame)" stroke-width="1" />
