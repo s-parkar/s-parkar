@@ -20,7 +20,7 @@ jobs:
           outputs: |
             dist/raw-snake.svg?palette=github-dark&color_snake=#ef4444&color_dots=#161b22,#450a0a,#7f1d1d,#b91c1c,#ef4444
 
-      - name: Frame snake SVG in unified GitHub-blended card and push to output branch
+      - name: Frame snake SVG with transparent open-edge rail and push to output branch
         run: |
           out=$(mktemp -d)
           python3 - dist/raw-snake.svg "$out/crimson-snake.svg" <<'PY'
@@ -29,41 +29,27 @@ jobs:
           inner = re.sub(r'^<\?xml[^>]*\?>\s*', '', raw).strip()
           inner = re.sub(
               r'<svg\b([^>]*)>',
-              lambda m: '<svg x="24" y="54" width="852" height="142"' + re.sub(r'\s*(?:width|height)="[^"]*"', '', m.group(1)) + '>',
+              lambda m: '<svg x="0" y="42" width="900" height="156"' + re.sub(r'\s*(?:width|height)="[^"]*"', '', m.group(1)) + '>',
               inner,
               count=1,
           )
           card = f'''<?xml version="1.0" encoding="UTF-8"?>
-          <svg viewBox="0 0 900 218" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 900 198" width="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#130d11" />
-                <stop offset="100%" stop-color="#0d1117" />
+              <linearGradient id="topRail" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ef4444" stop-opacity="0.85" />
+                <stop offset="45%" stop-color="#991b1b" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#991b1b" stop-opacity="0" />
               </linearGradient>
-              <linearGradient id="crimsonFrame" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.75" />
-                <stop offset="50%" stop-color="#30363d" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0.65" />
-              </linearGradient>
-              <radialGradient id="cornerGlow" cx="100%" cy="100%" r="75%">
-                <stop offset="0%" stop-color="#991b1b" stop-opacity="0.14" />
-                <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
-              </radialGradient>
               <linearGradient id="headerRule" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#ef4444" stop-opacity="0.95" />
                 <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
               </linearGradient>
             </defs>
-            <rect x="0.5" y="0.5" width="899" height="217" rx="12" fill="url(#cardBg)" stroke="url(#crimsonFrame)" />
-            <rect x="1" y="1" width="898" height="216" rx="12" fill="url(#cornerGlow)" />
-            <g stroke="#dc2626" stroke-opacity="0.48" stroke-width="1" fill="none">
-              <path d="M18,29 L18,18 L29,18" />
-              <path d="M871,18 L882,18 L882,29" />
-              <path d="M18,189 L18,200 L29,200" />
-              <path d="M871,200 L882,200 L882,189" />
-            </g>
-            <text x="28" y="34" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.4" font-weight="600">ACTIVITY</text>
-            <rect x="28" y="44" width="52" height="1.5" rx="0.75" fill="url(#headerRule)" />
+            <path d="M0.5,18 L0.5,4.5 L14,4.5" fill="none" stroke="#ef4444" stroke-opacity="0.85" stroke-width="1.2" />
+            <rect x="0.5" y="4" width="899" height="1" fill="url(#topRail)" />
+            <text x="16" y="27" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.4" font-weight="600">ACTIVITY</text>
+            <rect x="16" y="37" width="52" height="1.5" rx="0.75" fill="url(#headerRule)" />
             {inner}
           </svg>'''
           ET.fromstring(card)
@@ -74,5 +60,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add crimson-snake.svg
-          git commit -m "chore: update GitHub-blended blood-crimson activity snake"
+          git commit -m "chore: update transparent open-rail crimson snake"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
