@@ -20,7 +20,7 @@ jobs:
           outputs: |
             dist/raw-snake.svg?palette=github-dark&color_snake=#ef4444&color_dots=#161b22,#450a0a,#7f1d1d,#b91c1c,#ef4444
 
-      - name: Frame snake SVG with transparent open-edge rail and push to output branch
+      - name: Frame snake SVG inside continuous pond current and push to output branch
         run: |
           out=$(mktemp -d)
           python3 - dist/raw-snake.svg "$out/crimson-snake.svg" <<'PY'
@@ -29,13 +29,26 @@ jobs:
           inner = re.sub(r'^<\?xml[^>]*\?>\s*', '', raw).strip()
           inner = re.sub(
               r'<svg\b([^>]*)>',
-              lambda m: '<svg x="0" y="42" width="900" height="156"' + re.sub(r'\s*(?:width|height)="[^"]*"', '', m.group(1)) + '>',
+              lambda m: '<svg x="16" y="58" width="868" height="154"' + re.sub(r'\s*(?:width|height)="[^"]*"', '', m.group(1)) + '>',
               inner,
               count=1,
           )
           card = f'''<?xml version="1.0" encoding="UTF-8"?>
-          <svg viewBox="0 0 900 198" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 900 226" width="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
+              <linearGradient id="pondMidH" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0d1117" stop-opacity="0" />
+                <stop offset="8%" stop-color="#140308" stop-opacity="0.72" />
+                <stop offset="50%" stop-color="#180309" stop-opacity="0.88" />
+                <stop offset="75%" stop-color="#1e030b" stop-opacity="0.92" />
+                <stop offset="93%" stop-color="#140308" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="causticMid" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ef4444" stop-opacity="0" />
+                <stop offset="50%" stop-color="#ef4444" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+              </linearGradient>
               <linearGradient id="topRail" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#ef4444" stop-opacity="0.85" />
                 <stop offset="45%" stop-color="#991b1b" stop-opacity="0.35" />
@@ -45,11 +58,20 @@ jobs:
                 <stop offset="0%" stop-color="#ef4444" stop-opacity="0.95" />
                 <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
               </linearGradient>
+              <image id="subPetalM" x="-9" y="-8" width="18" height="16" preserveAspectRatio="xMidYMid meet"
+                href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAZCAYAAAAiwE4nAAAEeklEQVR42u2WvW9cRRTFf3fmfe+ud9eO7SR2cHACIQkUBBBCSFBQ0CIhJAqEQkdBiRBUjjv+BDqEkJAQfwRfJUIKCASJAk6cAHbsBK+99r6382YuRSBsrJivpGSapzfvzZx7juaeM/D/uMtD7mCdAHqbb3o3i5MFMHdCRP7F4puVj5PPRrhDFXUp4D0MipQ6VAzWYOWuSDoJzQAzbTgxS/5q0+TzRLLtJbgquOGOq66X1F9V1nw1zPxnS9us3k72vwUch7EI5g7Ai+Nx/OxEmh9/MN1XzLWmoJlSRzDwjitrV1laWxlcU3/1F9zb34X6XaDavZ/9K/YTE7S6tXluztg3D8fxS8fzfObBdjd+tDUZjjXbHGhkOl1kOp1lOplm2iZOckynHA6P11qvGlgud4Hav5Bau45H59J48USz8eRDzSYnioYeywuOxLnpikikQ0nxMmatdEwsnSTTbqOl3tcT5bB8zIsuXVP9dlTJaC+wDsxN59npg3l+6mi7HY6Z2BwKyJQqRbUNUhInhoicLDIYk9FKGtIpWlJq8EMj99S9tRfOh52PFFT2ABSAZpPJo93264eL9OXjRUOOpDkHq0CnX5LVHtTibIxqBCrUlZJFUNgUJ8KB8a7MSKXf7WxM42gY2PqDyC09tbBwY3KmnTz1wJF9rz1+cip9YMbqVHMgzXSbKKsIeUALgxbg4kAlFbXxBKs48fhIGZvqkI2PiSZWgHj0mI4CyuIZVaBzZG7/G088ch8PnzzsZ/a3pFUINqoxqUHSGIkNiRgSDIkaEi+kISLVGHWCHyhhKKqeITCU2wEuLCCI6P0HzbOHZ7unjh6aCGNZsK3YY7SkdhVeA04VECxCjJAEQ0IEweCc0tsquXBphR+WV2RzMFwCtkeNI7rJbpGQZdxzcHby9L2HpqJ2LiHqbUHZw7g+1juolRDAYQgiBAFBwFqcgY3guLy9qWfXVszZ/vqXK7j3AdURA7jl0KQpkZi8gwpae2IRXLlDXDtiaqQeoM5TWyVYUImwUSDEUFlltb+jF8uenCuvbSyxtXgZPtntNqN9KFXFr6lV78v+Mw180vJezUZfoq0K+g6pAnhQByZYrFpimxDlDQY24sfer/rt5jo/DDY/vqDhHQf93W4W7YoVOXep90ERhie7wus6kTMfiuBtMKmNEHXYIDRDQq4ZkcmJbE6QmIEqG/VQt+rS1Pg6guJ2XrrbaQxQE8wVhIcG2/VMqGMbKDSYhpaSU0UNlAI1Dco4o29jrovoclXq9xvX7bmtTb9eu08HcH4frPegHmUpe+VeA/bNNnl6rtF6a77ZeXi+1aFtEnJjyapAqoKKoTbClngu9jc5+/NPq8vV9ofXvH7Yh2+u35A07JUWf7TILT8kcP/JuPHKVNF6vpvkM5mNcqsOwasPwXmD63u3vjrc+fzyZv+9ZfgC2Pwnebgb0CwAizfekybMT5MfS028X/C54lJPGLggvT7u/FX4eqTn5E6uG3tlph01Dv3zniN3I/EFYOH355kbJqz6H9j8Boh1/nGXphkWAAAAAElFTkSuQmCC" />
             </defs>
-            <path d="M0.5,18 L0.5,4.5 L14,4.5" fill="none" stroke="#ef4444" stroke-opacity="0.85" stroke-width="1.2" />
-            <rect x="0.5" y="4" width="899" height="1" fill="url(#topRail)" />
-            <text x="16" y="27" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.4" font-weight="600">ACTIVITY</text>
-            <rect x="16" y="37" width="52" height="1.5" rx="0.75" fill="url(#headerRule)" />
+            <rect x="0" y="0" width="900" height="226" fill="url(#pondMidH)" />
+            <rect x="260" y="72" width="480" height="1.5" rx="0.75" fill="url(#causticMid)"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="6s" repeatCount="indefinite" /></rect>
+            <rect x="120" y="170" width="380" height="1.2" rx="0.6" fill="url(#causticMid)"><animate attributeName="opacity" values="0.15;0.55;0.15" dur="5.2s" begin="-1.8s" repeatCount="indefinite" /></rect>
+            <g opacity="0.4">
+              <animateTransform attributeName="transform" type="translate" values="640 -14; 605 110; 575 236" keyTimes="0;0.5;1" dur="9.8s" begin="-4.1s" repeatCount="indefinite" />
+              <g transform="scale(0.65) rotate(25)"><use href="#subPetalM" /></g>
+            </g>
+            <path d="M16.5,36 L16.5,22.5 L30,22.5" fill="none" stroke="#ef4444" stroke-opacity="0.85" stroke-width="1.2" />
+            <rect x="16.5" y="22" width="867" height="1" fill="url(#topRail)" />
+            <text x="32" y="45" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.4" font-weight="600">ACTIVITY</text>
+            <rect x="32" y="55" width="52" height="1.5" rx="0.75" fill="url(#headerRule)" />
             {inner}
           </svg>'''
           ET.fromstring(card)
@@ -60,5 +82,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add crimson-snake.svg
-          git commit -m "chore: update transparent open-rail crimson snake"
+          git commit -m "chore: update continuous pond crimson activity snake"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
