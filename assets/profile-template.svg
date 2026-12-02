@@ -255,16 +255,15 @@
   <rect x="32" y="316" width="836" height="1" fill="url(#hairlineGrad)" />
 
   <!-- Two-column calm notes row (y: 342..412) -->
-  <text x="32" y="346" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="600">Currently</text>
-  <text x="32" y="370" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13.5" font-weight="600">ikigai</text>
-  <text x="76" y="370" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">— dual-camera panoramic stitching &amp; auto-broadcast</text>
+  <text x="32" y="346" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="600">Approach</text>
+  <text x="32" y="370" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13.5" font-weight="500">Build, break, measure, and rebuild clean</text>
   <text x="32" y="396" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5">parkarspandan@gmail.com  ·  portfolio-new-eight-smoky.vercel.app</text>
 
   <rect x="448" y="336" width="1" height="66" fill="#2b1218" />
 
-  <text x="476" y="346" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="600">Focus</text>
-  <text x="476" y="370" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">Computer Vision, Systems &amp; Interactive Web</text>
-  <text x="476" y="396" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5">OpenCV · YOLOv8 · Next.js · FastAPI · Three.js</text>
+  <text x="476" y="346" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="600">Interests</text>
+  <text x="476" y="370" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">Computer Vision  ·  Native Performance</text>
+  <text x="476" y="396" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5">Interactive Shaders  ·  Web Architecture</text>
 
   <rect x="32" y="424" width="836" height="1" fill="url(#hairlineGrad)" />
 
