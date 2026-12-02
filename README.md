@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://portfolio-new-eight-smoky.vercel.app">
-    <img src="https://raw.githubusercontent.com/s-parkar/s-parkar/output/profile.svg" width="100%" alt="Spandan Parkar — Higanbana Profile Canvas" />
+    <img src="https://raw.githubusercontent.com/s-parkar/s-parkar/refs/heads/output/profile.svg" width="100%" alt="Spandan Parkar — Higanbana Profile Canvas" />
   </a>
   <br />
   <sub>
